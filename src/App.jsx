@@ -1,7 +1,32 @@
+import { useState } from "react";
 import Header from "./components/Header";
+import Results from "./components/Results";
+import UserInput from "./components/UserInput";
 
 function App() {
-  return <Header />;
+  const [userInput, setUserInput] = useState({
+    initialInvestment: 10000,
+    annualInvestment: 1200,
+    expectedReturn: 6,
+    duration: 10,
+  });
+
+  const handleChange = (value, field) => {
+    setUserInput((prevInput) => {
+      return {
+        ...prevInput,
+        [field]: +value,
+      };
+    });
+  };
+
+  return (
+    <>
+      <Header />
+      <UserInput onChange={handleChange} userInput={userInput} />
+      <Results userInput={userInput} />
+    </>
+  );
 }
 
 export default App;
